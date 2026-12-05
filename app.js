@@ -79,7 +79,7 @@ const servidor = http.createServer((req, res) => {
             <div class="tarjeta">
                 <div class="etiqueta">MI PRIMER PROYECTO CON DOCKER</div>
 
-                <h1>¡Hola Mundo! ✨</h1>
+                <h1>¡Hola Mundo! ;) </h1>
 
                 <p>
                     Bienvenido a mi aplicación web.
@@ -98,6 +98,8 @@ const servidor = http.createServer((req, res) => {
     `);
 });
 
-servidor.listen(3000, () => {
-    console.log('Servidor ejecutándose en el puerto 3000');
+const PORT = process.env.PORT || 3000;
+
+servidor.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor ejecutándose en el puerto ${PORT}`);
 });
