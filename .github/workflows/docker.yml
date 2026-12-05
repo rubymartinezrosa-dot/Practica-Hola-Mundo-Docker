@@ -1,5 +1,5 @@
 
-name: Construir y publicar imagen Docker
+name: Construir, publicar y desplegar Docker
 
 on:
   push:
@@ -26,3 +26,14 @@ jobs:
           context: .
           push: true
           tags: rubymartinez/hola-mundo:latest
+
+      - name: Desplegar en Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+        run: |
+          curl --fail-with-body --request POST \
+            --url "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
+            --header "Authorization: Bearer ${RENDER_API_KEY}" \
+            --header "Content-Type: application/json" \
+            --data "{\"commitId\": \"${GITHUB_SHA}\"}"
